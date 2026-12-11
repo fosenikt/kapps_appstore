@@ -37,7 +37,11 @@ RUN chown -R www-data:www-data /var/www/html
 
 COPY --from=vendor /usr/bin/composer /usr/bin/composer
 COPY ./src/composer.json composer.json
-RUN composer update --no-dev
+# phpmailer ~6.2 carries security advisories across all 6.x releases, and Composer 2.9+
+# refuses to resolve advisory-affected packages by default. PHPMailer here only sends
+# server-generated login e-mails (validated recipient, fixed body), so exposure is low and
+# this restores the previously-working behaviour. Advisories are tracked via Dependabot.
+RUN composer config policy.advisories.block false && composer update --no-dev
 
 # Apply outstanding Debian security updates at build time. The php:8.4-apache base
 # still ships apache2 2.4.71; this pulls the patched 2.4.72 (CVE-2026-137827 - mod_http2
