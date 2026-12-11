@@ -53,6 +53,8 @@ jobs:
           context: ${{ matrix.context }}
           file: ${{ matrix.dockerfile }}
           push: true
+          build-args: |
+            CACHEBUST=${{ github.run_id }}-${{ github.run_attempt }}
           tags: |
             fosenikt/${{ matrix.image }}:latest
             fosenikt/${{ matrix.image }}:${{ github.sha }}
