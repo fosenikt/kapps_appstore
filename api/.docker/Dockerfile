@@ -24,14 +24,6 @@ RUN docker-php-ext-install exif
 RUN docker-php-ext-install bcmath
 RUN docker-php-ext-install -j$(nproc) iconv
 
-# Apply outstanding Debian security updates at build time. The php:8.4-apache base
-# still ships apache2 2.4.71; this pulls the patched 2.4.72 (CVE-2026-137827 - mod_http2
-# heap corruption / possible RCE) plus any other pending OS security fixes.
-# CACHEBUST (the CI run id) forces this layer to re-run on every build so new patches
-# are always pulled in instead of being served from a stale cached layer.
-ARG CACHEBUST=0
-RUN echo "cachebust=$CACHEBUST" && apt-get update && apt-get -y upgrade && rm -rf /var/lib/apt/lists/*
-
 COPY ./.docker/vhost.conf /etc/apache2/sites-available/000-default.conf
 COPY ./.docker/php.ini /usr/local/etc/php/php.ini
 
@@ -46,3 +38,11 @@ RUN chown -R www-data:www-data /var/www/html
 COPY --from=vendor /usr/bin/composer /usr/bin/composer
 COPY ./src/composer.json composer.json
 RUN composer update --no-dev
+
+# Apply outstanding Debian security updates at build time. The php:8.4-apache base
+# still ships apache2 2.4.71; this pulls the patched 2.4.72 (CVE-2026-137827 - mod_http2
+# heap corruption / possible RCE) plus any other pending OS security fixes.
+# Placed last (after composer) so CACHEBUST re-runs only this layer each build and
+# does not force a non-reproducible `composer update` re-resolve.
+ARG CACHEBUST=0
+RUN echo "cachebust=$CACHEBUST" && apt-get update && apt-get -y upgrade && rm -rf /var/lib/apt/lists/*
