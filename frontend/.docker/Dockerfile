@@ -1,5 +1,5 @@
 # PHP 8.4 — patched against CVE-2026-109618/109619 (PHP2Shell). Rebuild pulls >= 8.4.27.
-FROM php:8.4-apache
+FROM php:8.6-apache
 
 # Apply outstanding Debian security updates at build time. The php:8.4-apache base
 # still ships apache2 2.4.71; this pulls the patched 2.4.72 (CVE-2026-137827 - mod_http2
