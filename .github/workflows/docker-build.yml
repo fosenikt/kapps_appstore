@@ -5,6 +5,9 @@ name: Build and push Docker image
 on:
   push:
     branches: [main]
+  # Weekly, so the image gets new security fixes. Production changes only when the stack is deployed.
+  schedule:
+    - cron: "17 4 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -23,6 +26,7 @@ jobs:
         with:
           context: .
           pull: true
+          no-cache: true
           push: true
           tags: |
             fosenikt/kapps-site:latest
