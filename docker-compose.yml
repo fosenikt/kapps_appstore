@@ -1,0 +1,16 @@
+# Development. Production: s1000-9cs-0003/kapps in fosenikt/docker-internal.
+services:
+  kapps-site:
+    build: .
+    image: fosenikt/kapps-site:dev
+    container_name: kapps-site
+    restart: "no"
+    ports:
+      - "8070:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

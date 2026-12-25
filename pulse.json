@@ -1,7 +1,7 @@
 {
   "name": "Kapps",
-  "description": "Appstore for offentlig sektor: del og gjenbruk åpne applikasjoner og tjenester på tvers av kommuner, fylker og statlige virksomheter.",
-  "logo": "frontend/src/assets/images/logo/kapps_no.svg",
+  "description": "Statisk side som sier at Kapps.no er stengt.",
+  "logo": "logo.svg",
   "color": "#4c67dd",
-  "website": "https://apps.kapps.no"
+  "website": "https://kapps.no"
 }

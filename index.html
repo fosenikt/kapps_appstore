@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Kapps.no er stengt. Takk til alle som har bidratt.">
+<title>Kapps.no er stengt</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='395 232 516 722'%3E%3Cpath fill='%234c67dd' d='M405 242h91v338h3q33-48 61-82L769 242h112L627 540l274 404H794L562 600l-66 76v268h-91z'/%3E%3C/svg%3E">
+<style>
+:root { --bg: #f3f5fd; --card: #fff; --text: #3a4060; --title: #4c67dd; --line: #dfe4f8; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #11152a; --card: #1a2040; --text: #ccd2ec; --title: #a5b4f8; --line: #2b3363; }
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh; min-height: 100svh; padding: 1.5rem;
+  display: grid; place-items: center;
+  background: var(--bg); color: var(--text);
+  font: 1.125rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main {
+  width: 100%; max-width: 34rem; padding: clamp(2rem, 8vw, 3.5rem) clamp(1.5rem, 7vw, 3.5rem);
+  background: var(--card); border: 1px solid var(--line); border-top: 4px solid #4c67dd; border-radius: 12px;
+  text-align: center;
+}
+svg { width: 6.5rem; height: auto; }
+h1 { margin: 1.75rem 0 1rem; color: var(--title); font-size: clamp(1.6rem, 7vw, 2.1rem); line-height: 1.2; }
+p { text-wrap: balance; }
+p + p { margin-top: 1rem; }
+.from { margin-top: 2rem; font-size: 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 1201 1203" role="img" aria-label="Kapps">
+    <path fill="#ed1250" d="M0 0h579v24H24v554H0z"/>
+    <path fill="#75d027" d="M622 0h579v578h-24V24H622z"/>
+    <path fill="#dec14d" d="M0 626h24v553h555v24H0z"/>
+    <path fill="#4d68de" d="M1177 626h24v577H622v-24h555z"/>
+    <path fill="#dec14d" d="M405 242h91v338h3q33-48 61-82L769 242h112L627 540l274 404H794L562 600l-66 76v268h-91z"/>
+  </svg>
+  <h1>Kapps.no er stengt</h1>
+  <p>Vi har valgt å stenge Kapps.no på grunn av lite aktivitet.</p>
+  <p>Tusen takk til alle som har bidratt, delt løsninger og brukt tjenesten.</p>
+  <p class="from">Hilsen Fosen IKT</p>
+</main>
+</body>
+</html>

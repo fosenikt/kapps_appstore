@@ -1,66 +1,6 @@
 /_*
-/api/src/data/apps/*
-/api/src/data/files/*
-/api/src/data/profilepictures/*
-/vendor
-/tmp
-/_old*
-/database/2*
-sftp-config.json
-snippets.php
-tmp*.php
-tmp*.sql
-tmp*.md
-old_*
-_old_*
-*/src/vendor/*
-.vscode
-*.crt
-*.key
-*/node_modules*/
-package-lock.json
-composer.lock
-/frontend/src/config.js
 .env
-
-
-# Kubernetes #
-###################
-kube-deploy-backend.yaml
-
-# Compiled source #
-###################
-*.com
-*.class
-*.dll
-*.exe
-*.o
-*.so
-
-# Packages #
-############
-# it's better to unpack these files and commit the raw source
-# git has its own built in compression methods
-*.7z
-*.dmg
-*.gz
-*.iso
-*.jar
-*.rar
-*.tar
-*.zip
-
-# Logs and databases #
-######################
 *.log
-*.sqlite
-
-# OS generated files #
-######################
+*.sql
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
 Thumbs.db
